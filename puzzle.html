@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07100b">
+<title>CRYPT//VAULT — Cipher & Logic Puzzle Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#07100b;--panel:#0c1710;--panel2:#101f15;--line:#28583a;--green:#72ffa1;--mint:#d9ffe5;--muted:#91ad9a;--gold:#ffd27d;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#17432a 0,transparent 52%),var(--bg);color:#eaffef;font:15px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;background-image:linear-gradient(#28603d 1px,transparent 1px),linear-gradient(90deg,#28603d 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(#000,transparent 88%)}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto;position:relative}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:21px 0;border-bottom:1px solid var(--line)}.brand{font-weight:950;letter-spacing:.13em;color:var(--green);font-size:19px}.brand span{color:#eaffef}.status{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:99px}.dot{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 12px var(--green)}
+.hero{padding:46px 0 25px}.eyebrow{color:var(--green);font-size:10px;letter-spacing:.2em}.hero h1{font-size:clamp(34px,6vw,64px);line-height:1.02;letter-spacing:-.06em;margin:12px 0}.hero h1 em{font-style:normal;color:var(--green);text-shadow:0 0 28px #72ffa133}.hero p{color:var(--muted);max-width:700px;margin:0}
+.layout{display:grid;grid-template-columns:285px 1fr;gap:18px;padding:15px 0 48px}.panel{background:linear-gradient(145deg,#0f1d14,#09110c);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 60px #0008}.side{padding:16px;height:max-content}.label{font-size:10px;color:var(--muted);letter-spacing:.16em;margin:3px 0 12px}.level{width:100%;text-align:left;background:transparent;border:1px solid transparent;color:#d9eee1;padding:12px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font:inherit;margin:4px 0}.level:hover:not(:disabled){background:#14291b;border-color:#34754b}.level.active{background:#16301f;border-color:#4ab873;color:var(--green)}.level:disabled{opacity:.4;cursor:not-allowed}.level small{color:var(--muted);font-size:9px;white-space:nowrap}.progress{height:6px;background:#1b2b20;border-radius:20px;overflow:hidden;margin:13px 0}.progress span{display:block;height:100%;background:var(--green);width:0;transition:width .3s}.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.main{padding:clamp(18px,4vw,32px);min-height:560px}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.tag{font-size:10px;color:var(--gold);border:1px solid #72592b;padding:4px 8px;border-radius:99px;white-space:nowrap}.main h2{margin:7px 0 4px;font-size:clamp(23px,3vw,33px)}.desc{color:var(--muted);margin:0 0 22px;font-size:13px}.cipherbox{border:1px dashed #39734d;background:#07120b;padding:20px;border-radius:10px;margin:18px 0}.cipherbox .cap{font-size:10px;color:var(--muted);letter-spacing:.15em}.ciphertext{font-size:clamp(20px,4vw,30px);color:var(--green);letter-spacing:.1em;overflow-wrap:anywhere;white-space:pre-line;margin-top:8px;text-shadow:0 0 18px #72ffa122}.clue{border-left:2px solid var(--gold);padding:10px 14px;background:#1b190f;color:#e6d3a9;font-size:12px;margin:18px 0}.field{display:block;font-size:10px;color:var(--muted);margin:18px 0 7px}.answerrow{display:flex;gap:9px}.answerrow input{flex:1;min-width:0;background:#060c08;border:1px solid #355c40;border-radius:8px;color:#eaffef;padding:13px;font:inherit;outline:none}.answerrow input:focus{border-color:var(--green);box-shadow:0 0 0 3px #72ffa11a}.btn{background:var(--green);color:#061109;border:0;border-radius:8px;padding:12px 17px;font-weight:900;cursor:pointer;font-family:inherit}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:#14251b;color:var(--mint);border:1px solid #326344}.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tool{background:#101e15;border:1px solid #31563d;color:#c7e5d1;border-radius:7px;padding:8px 11px;font:inherit;font-size:10px;cursor:pointer}.tool:hover{border-color:var(--green)}.feedback{min-height:28px;font-size:12px;margin-top:12px;color:var(--muted)}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.hint{display:none;color:#f2d99d;background:#211b0e;border:1px solid #5a4825;padding:12px;border-radius:8px;font-size:12px;margin-top:12px}.hint.show{display:block}.footer{border-top:1px solid var(--line);padding:18px 0 28px;color:#718e7a;font-size:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.modal{position:fixed;inset:0;background:#000c;display:none;place-items:center;padding:20px;z-index:5}.modal.show{display:grid}.modalcard{max-width:490px;width:100%;padding:25px;background:#0c1710;border:1px solid var(--green);border-radius:14px;box-shadow:0 0 70px #36e87822}.modalcard h3{color:var(--green);margin-top:0}.modalcard p{color:var(--muted);font-size:12px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#153321;border:1px solid #4b9b65;padding:10px 16px;border-radius:9px;color:var(--mint);display:none;z-index:8;font-size:11px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.main{order:1;min-height:0}.hero{padding-top:34px}.top{align-items:flex-start}.answerrow{flex-direction:column}.answerrow .btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">CRYPT<span>//</span>VAULT</div><div class="status"><i class="dot"></i>PUZZLE SYSTEM ONLINE</div></header>
+<section class="hero"><div class="eyebrow">CLASSIFIED PUZZLE ARCHIVE // ACCESS LEVEL 01–06</div><h1>BREAK THE <em>CIPHER.</em><br>FIND THE SIGNAL.</h1><p>A multi-stage puzzle lab packed with secret messages, logic traps, number patterns, and layered clues. Solve each mission to unlock the next vault layer.</p></section>
+<div class="layout">
+<aside class="panel side">
+<div class="label">MISSION SELECT</div><div id="levels"></div>
+<div class="progress"><span id="progressbar"></span></div><div class="stats"><span>MISSIONS SOLVED</span><strong id="progress">0 / 6</strong></div>
+<div style="height:18px"></div><div class="label">FIELD NOTES</div>
+<p style="font-size:10px;color:var(--muted);margin:0">Answers ignore letter case and extra spaces. Hints are available. Your progress is saved in this browser.</p>
+<div class="tools"><button class="tool" id="reset">↻ RESET PROGRESS</button><button class="tool" id="how">? HOW TO PLAY</button></div>
+</aside>
+<main class="panel main">
+<div class="head"><div><div class="eyebrow" id="stage">MISSION 01 // CAESAR CIPHER</div><h2 id="title">The Shifted Signal</h2></div><span class="tag" id="difficulty">EASY</span></div>
+<p class="desc" id="description"></p>
+<div class="cipherbox"><div class="cap">INTERCEPTED TRANSMISSION</div><div class="ciphertext" id="cipher"></div></div>
+<div class="clue" id="clue"></div>
+<label class="field" for="answer">DECODED MESSAGE / ANSWER</label>
+<div class="answerrow"><input id="answer" autocomplete="off" spellcheck="false" placeholder="Type your answer…"><button class="btn" id="verify">VERIFY ↗</button></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="tools"><button class="tool" id="hintbtn">◉ REVEAL HINT</button><button class="tool" id="notes">▤ CIPHER NOTES</button><button class="tool" id="next">NEXT UNLOCKED →</button></div>
+<div class="hint" id="hint"></div>
+</main>
+</div>
+<footer class="footer"><span>CRYPT//VAULT — FICTIONAL PUZZLE EXPERIENCE</span><span>LOCAL PROGRESS ONLY · NO ACCOUNT REQUIRED</span></footer>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalcard"><h3 id="modalTitle">FIELD GUIDE</h3><div id="modalBody"></div><button class="btn" id="close">UNDERSTOOD</button></div></div><div class="toast" id="toast"></div>
+<script>
+"use strict";
+const puzzles=[
+{id:1,kind:"CAESAR CIPHER",title:"The Shifted Signal",difficulty:"EASY",description:"A message has been shifted through the alphabet. Reverse the shift to reveal the phrase.",cipher:"WKH NHB LV XQGHU WKH ODPS",clue:"CLUE: Every letter was moved forward by 3 places when encoded.",hint:"Decode by moving every letter BACKWARD by three. For example, D becomes A.",answers:["THE KEY IS UNDER THE LAMP"],success:"Signal restored. The first lock clicks open."},
+{id:2,kind:"ATBASH CIPHER",title:"Mirror Protocol",difficulty:"MEDIUM",description:"The alphabet has been reflected like a mirror. Decode the intercepted text.",cipher:"GSV XZHV RH MLG GSV PVB",clue:"CLUE: A ↔ Z, B ↔ Y, C ↔ X… the alphabet is reversed.",hint:"Replace each letter with its opposite from the other end of the alphabet.",answers:["THE CASE IS NOT THE KEY"],success:"Mirror protocol defeated. A new layer is available."},
+{id:3,kind:"VIGENÈRE CIPHER",title:"The Keyphrase",difficulty:"HARD",description:"A repeating keyword encrypted this transmission. The keyword is hidden in the clue.",cipher:"LXFOPVEFRNHR",clue:"CLUE: The key is ORBIT. Repeat it to match the message length. A=0, B=1 … Z=25.",hint:"For each letter: plaintext = (ciphertext − key) mod 26. Repeat ORBIT to get ORBITORBITOR.",answers:["ATTACKATDAWN","ATTACK AT DAWN"],success:"The repeating-key cipher gives up its secret."},
+{id:4,kind:"LOGIC GRID",title:"Three Switches",difficulty:"HARD",description:"Three switches — A, B, and C — are either ON or OFF. Exactly one statement below is true.",cipher:"A: B IS ON\nB: C IS OFF\nC: A AND B ARE BOTH OFF",clue:"CLUE: Exactly ONE statement is true. Find the state of A, B, and C in that order.",hint:"Try all eight combinations. The correct combination makes exactly one statement true.",answers:["ON ON ON","ON, ON, ON"],success:"Logic gate solved. Your deduction checks out."},
+{id:5,kind:"NUMBER PATTERN",title:"The Missing Coordinate",difficulty:"EXPERT",description:"The sequence follows a hidden multiplication pattern. Find the next number, then convert it to a letter.",cipher:"2, 6, 12, 20, 30, ?",clue:"CLUE: Each term is n × (n + 1). Convert the sixth term to a letter using A=1, B=2 … Z=26. Enter number then letter.",hint:"The sixth term is 6 × 7. Its alphabet position gives the letter.",answers:["42 P","42P"],success:"The coordinate aligns. One final lock remains."},
+{id:6,kind:"FINAL META-PUZZLE",title:"The Vault Password",difficulty:"MASTER",description:"Take the first letter of each solved mission's answer, in order. Add the number of missions you have solved. What is the final password? Use the clue below.",cipher:"T · T · A · O · P · 6",clue:"CLUE: The first letters spell a six-character pattern. The final digit is the number of solved missions. Enter the six letters followed by 6.",hint:"Read the initials of your previous answers: THE, THE, ATTACK…, ON…, 42 P… The intended final key is TTAO P6 with no space.",answers:["TTAOP6"],success:"VAULT OPEN. You connected every clue and completed the archive."}
+];
+const $=id=>document.getElementById(id);
+let unlocked=1,solved=new Set(),current=1;
+try{const saved=JSON.parse(localStorage.getItem("cryptvault-progress")||"null");if(saved&&Array.isArray(saved.solved)){solved=new Set(saved.solved.filter(n=>Number.isInteger(n)&&n>=1&&n<=puzzles.length));unlocked=Math.min(puzzles.length,Math.max(1,...[...solved].map(n=>n+1)));}}catch{}
+function save(){try{localStorage.setItem("cryptvault-progress",JSON.stringify({solved:[...solved]}));}catch{}}
+function normalize(s){return s.toUpperCase().trim().replace(/[^A-Z0-9]+/g,"");}
+function renderLevels(){
+ $("levels").replaceChildren();
+ puzzles.forEach(p=>{const b=document.createElement("button");b.className="level"+(p.id===current?" active":"");b.disabled=p.id>unlocked;b.type="button";
+ const name=document.createElement("span");name.textContent=String(p.id).padStart(2,"0")+" // "+p.title;
+ const state=document.createElement("small");state.textContent=solved.has(p.id)?"✓ SOLVED":p.id>unlocked?"LOCKED":"OPEN";b.append(name,state);b.addEventListener("click",()=>load(p.id));$("levels").append(b);});
+ $("progress").textContent=solved.size+" / "+puzzles.length;$("progressbar").style.width=(solved.size/puzzles.length*100)+"%";
+}
+function load(id){if(id>unlocked)return;current=id;const p=puzzles[id-1];$("stage").textContent="MISSION "+String(p.id).padStart(2,"0")+" // "+p.kind;$("title").textContent=p.title;$("difficulty").textContent=p.difficulty;$("description").textContent=p.description;$("cipher").textContent=p.cipher;$("clue").textContent=p.clue;$("hint").textContent=p.hint;$("hint").classList.remove("show");$("answer").value="";$("verify").textContent=solved.has(id)?"SOLVED ✓":"VERIFY ↗";feedback(solved.has(id)?"✓ Mission already solved.":"",solved.has(id)?"good":"");renderLevels();}
+function feedback(msg,type=""){ $("feedback").textContent=msg;$("feedback").className="feedback "+type;}
+function verify(){const p=puzzles[current-1],value=normalize($("answer").value);if(!value){feedback("Enter an answer before verifying.","bad");return;}if(p.answers.some(a=>normalize(a)===value)){if(!solved.has(current)){solved.add(current);unlocked=Math.min(puzzles.length,Math.max(unlocked,current+1));save();}feedback("✓ "+p.success,"good");$("verify").textContent="SOLVED ✓";renderLevels();if(current===puzzles.length)toast("ALL MISSIONS COMPLETE — VAULT OPEN");}else feedback("✕ Not quite. Recheck the clue and try another approach.","bad");}
+function showModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modal").classList.add("show");}
+function toast(msg){$("toast").textContent=msg;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",2200);}
+$("verify").addEventListener("click",verify);$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")verify();});
+$("hintbtn").addEventListener("click",()=>$("hint").classList.toggle("show"));
+$("notes").addEventListener("click",()=>showModal("CIPHER FIELD NOTES","<p><b>Caesar:</b> Shift letters by a fixed number.</p><p><b>Atbash:</b> Reflect the alphabet (A↔Z).</p><p><b>Vigenère:</b> A repeating keyword controls each letter's shift.</p><p><b>Logic grid:</b> Test possible states and count true statements.</p><p><b>Number pattern:</b> Compare terms and look for a formula.</p>"));
+$("how").addEventListener("click",()=>showModal("HOW TO PLAY","<p>1. Select any unlocked mission.</p><p>2. Study the intercepted transmission and clue.</p><p>3. Enter your answer and press VERIFY.</p><p>4. Correct answers unlock the next mission.</p><p>Hints are available whenever you need them. Progress is saved in this browser.</p>"));
+$("close").addEventListener("click",()=>$("modal").classList.remove("show"));$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("show");});
+$("next").addEventListener("click",()=>{if(current<unlocked)load(current+1);else feedback("No other mission is unlocked yet. Solve this one first.","bad");});
+$("reset").addEventListener("click",()=>showModal("RESET ARCHIVE","<p>This clears all solved missions and returns the archive to mission 01.</p><button class='btn secondary' id='confirmReset'>RESET ALL PROGRESS</button>"));
+$("modalBody").addEventListener("click",e=>{if(e.target.id==="confirmReset"){solved.clear();unlocked=1;current=1;save();$("modal").classList.remove("show");load(1);toast("Archive reset.");}});
+load(1);
+</script>
+</body>
+</html>
